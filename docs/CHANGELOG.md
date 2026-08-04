@@ -35,3 +35,11 @@ All notable changes to SafeAI are documented in this file.
 - Disk usage monitoring.
 - Battery monitoring.
 - Windows operating system detection.
+
+## Version 0.3.0
+
+### Added
+
+- Network Scanner module
+- Local IP detection
+- Hostname detection
