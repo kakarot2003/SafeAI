@@ -1,26 +1,77 @@
-# Development Log
+# SafeAI Development Log
 
 ## Day 1
 
-### Goal
+### Objective
 
-Set up the SafeAI development environment and build the first working module.
+Set up the SafeAI project and build the first working modules.
+
+---
 
 ### Completed
 
-- Development environment configured
-- GitHub repository created
-- Python dependencies installed
-- Backend structure created
-- First System Scanner implemented
+#### Project Setup
+
+- Created GitHub repository.
+- Configured Visual Studio Code.
+- Installed Python.
+- Installed required libraries.
+- Installed Sysinternals Suite.
+- Configured Git and GitHub Desktop.
+
+---
+
+#### Module 1 - System Scanner
+
+Implemented:
+
+- Operating System Detection
+- Windows Version Detection
+- CPU Usage
+- RAM Usage
+- Disk Usage
+- Battery Information
+
+Technologies Used:
+
+- platform
+- psutil
+
+---
+
+#### Module 2 - Process Scanner
+
+Implemented:
+
+- Running Process Enumeration
+- Process ID Detection
+- Process Name Detection
+- CPU Usage
+- RAM Usage
+
+Technologies Used:
+
+- psutil.process_iter()
+
+---
 
 ### Lessons Learned
 
-- Using the platform module
-- Using psutil
-- Reading system information
-- Running Python projects from VS Code
+- Python modules
+- psutil library
+- Windows process management
+- Exception handling
+- Git workflow
+- Documentation practices
 
-### Next Goal
+---
 
-Develop the Process Scanner module.
+### Current Status
+
+System Scanner ✅
+
+Process Scanner ✅
+
+Next Module:
+
+Network Scanner

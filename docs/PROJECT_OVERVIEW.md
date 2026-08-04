@@ -2,34 +2,40 @@
 
 ## Overview
 
-SafeAI is an AI-powered cybersecurity assistant designed to help users monitor, detect, understand, and respond to cyber threats on their personal computers.
+SafeAI is an AI-powered cybersecurity assistant designed to help users understand, monitor, and protect their personal computers from cyber threats.
 
-## Vision
-
-To make cybersecurity simple, intelligent, and accessible to everyone.
-
-## Mission
-
-Build a lightweight, AI-driven security platform that can detect suspicious activity, explain risks in plain language, and recommend actions.
+---
 
 ## Current Version
 
-v0.1
+v0.2.0
 
-## Current Status
+---
 
-🚧 Under Development
+## Current Features
 
-## Developer
+- System Scanner
+- Process Scanner
 
-Ankit Raj
+---
 
 ## Technology Stack
+
+Backend
 
 - Python
 - FastAPI
 - psutil
 - WMI
+
+Development
+
 - VS Code
 - Git
 - GitHub
+
+---
+
+## Current Status
+
+Core monitoring modules under development.

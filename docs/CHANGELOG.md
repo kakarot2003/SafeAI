@@ -1,24 +1,37 @@
 # Changelog
 
-## Version 0.1
+All notable changes to SafeAI are documented in this file.
 
-### Environment Setup
+---
 
-- Created GitHub repository
-- Configured VS Code
-- Installed Python
-- Installed Git
-- Installed Sysinternals Suite
-- Installed FastAPI
-- Installed psutil
-- Installed WMI
-- Installed Colorama
+## Version 0.2.0 - Process Scanner
 
-### Features Added
+### Added
 
-- System Information Scanner
-- CPU Usage Detection
-- RAM Usage Detection
-- Disk Usage Detection
-- Battery Detection
-- Charging Status Detection
+- Implemented Process Scanner module.
+- Enumerated all running Windows processes.
+- Displayed Process ID (PID).
+- Displayed Process Name.
+- Added CPU usage monitoring for each process.
+- Added RAM usage monitoring for each process.
+- Implemented exception handling for protected system processes.
+
+### Improved
+
+- Improved terminal output formatting.
+- Enhanced readability of process information.
+
+---
+
+## Version 0.1.0 - System Scanner
+
+### Added
+
+- Project repository created.
+- Python development environment configured.
+- System Information Scanner implemented.
+- CPU usage monitoring.
+- RAM usage monitoring.
+- Disk usage monitoring.
+- Battery monitoring.
+- Windows operating system detection.
