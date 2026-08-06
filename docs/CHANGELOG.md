@@ -59,3 +59,11 @@ All notable changes to SafeAI are documented in this file.
 
 - Executable path detection
 - Improved handling of unknown process names
+
+## Version 0.4.1
+
+### Added
+
+- Executable path detection
+- Improved process identification
+- Prepared architecture for Risk Assessment Engine

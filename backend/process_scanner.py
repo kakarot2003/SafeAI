@@ -40,14 +40,15 @@ def get_process_information():
 
     process_list = []
 
-    for process in psutil.process_iter(["pid", "name"]):
+    for process in psutil.process_iter(["pid", "name", "exe"]):
 
         try:
 
             process_information = {
                 "pid": process.info["pid"],
-                "name": process.info["name"]
-            }
+                "name": process.info["name"] or "Unknown Process",
+                "path": process.info["exe"] or "Unknown"
+}
 
             process_list.append(process_information)
 
@@ -70,13 +71,17 @@ def display_process_information(processes):
     print("          SafeAI Process Intelligence Engine")
     print("=" * 60)
 
-    print(f"{'PID':<10}{'Process Name'}")
+    print(f"{'PID':<8}{'Process Name':<30}{'Executable Path'}")
 
     print("-" * 60)
 
     for process in processes:
 
-        print(f"{process['pid']:<10}{process['name']}")
+        print(
+    f"{process['pid']:<8}"
+    f"{process['name']:<30}"
+    f"{process['path']}"
+)
 
 
 def main():
