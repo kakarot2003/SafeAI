@@ -1,25 +1,97 @@
+"""
+===============================================================================
+Project     : SafeAI
+Module      : Process Intelligence Engine
+Version     : 0.4.0
+
+Author      : Ankit Raj
+Mentor      : CG
+
+Description :
+Collects information about running processes.
+
+Purpose :
+Provide reusable process information for the
+Risk Engine, AI Engine, API and Desktop UI.
+
+===============================================================================
+"""
+
+# =============================================================================
+# IMPORTS
+# =============================================================================
+
 import psutil
 
-print("=" * 90)
-print("SafeAI Process Scanner")
-print("=" * 90)
 
-print(f"{'PID':<8}{'Process':<30}{'CPU %':<10}{'RAM (MB)':<12}")
+# =============================================================================
+# FUNCTIONS
+# =============================================================================
 
-print("-" * 90)
+def get_process_information():
+    """
+    Collect process information.
 
-for process in psutil.process_iter(['pid', 'name', 'memory_info']):
-    try:
-        pid = process.info['pid']
-        name = process.info['name']
+    Returns
+    -------
+    list
+        A list of dictionaries containing process information.
+    """
 
-        cpu = process.cpu_percent(interval=0.1)
+    process_list = []
 
-        ram = process.info['memory_info'].rss / (1024 * 1024)
+    for process in psutil.process_iter(["pid", "name"]):
 
-        print(f"{pid:<8}{name:<30}{cpu:<10}{ram:.2f}")
+        try:
 
-    except (psutil.NoSuchProcess,
+            process_information = {
+                "pid": process.info["pid"],
+                "name": process.info["name"]
+            }
+
+            process_list.append(process_information)
+
+        except (
+            psutil.NoSuchProcess,
             psutil.AccessDenied,
-            psutil.ZombieProcess):
-        continue 
+            psutil.ZombieProcess
+        ):
+            continue
+
+    return process_list
+
+
+def display_process_information(processes):
+    """
+    Display process information.
+    """
+
+    print("=" * 60)
+    print("          SafeAI Process Intelligence Engine")
+    print("=" * 60)
+
+    print(f"{'PID':<10}{'Process Name'}")
+
+    print("-" * 60)
+
+    for process in processes:
+
+        print(f"{process['pid']:<10}{process['name']}")
+
+
+def main():
+    """
+    Main program.
+    """
+
+    processes = get_process_information()
+
+    display_process_information(processes)
+
+
+# =============================================================================
+# MAIN
+# =============================================================================
+
+if __name__ == "__main__":
+    main()

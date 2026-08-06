@@ -43,3 +43,12 @@ All notable changes to SafeAI are documented in this file.
 - Network Scanner module
 - Local IP detection
 - Hostname detection
+
+## Version 0.4.0
+
+### Changed
+
+- Refactored Process Scanner into a reusable Process Intelligence Engine.
+- Separated data collection from data presentation.
+- Added reusable functions.
+- Improved project architecture.

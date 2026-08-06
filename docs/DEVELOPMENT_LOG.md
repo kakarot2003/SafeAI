@@ -75,3 +75,21 @@ Process Scanner ✅
 Next Module:
 
 Network Scanner
+
+## Sprint 4
+
+Refactored Process Scanner.
+
+Introduced reusable architecture.
+
+Implemented:
+
+- get_process_information()
+
+- display_process_information()
+
+- main()
+
+Result:
+
+Scanner can now be reused by future modules including the Risk Engine and AI Engine.
