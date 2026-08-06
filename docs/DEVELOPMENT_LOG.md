@@ -93,3 +93,11 @@ Implemented:
 Result:
 
 Scanner can now be reused by future modules including the Risk Engine and AI Engine.
+
+### Sprint 4 - Day 2
+
+Implemented executable path detection.
+
+Improved process identification by displaying the location of each executable.
+
+Prepared the Process Intelligence Engine for the first Risk Engine rules.

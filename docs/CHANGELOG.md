@@ -52,3 +52,10 @@ All notable changes to SafeAI are documented in this file.
 - Separated data collection from data presentation.
 - Added reusable functions.
 - Improved project architecture.
+
+## Version 0.4.1
+
+### Added
+
+- Executable path detection
+- Improved handling of unknown process names
