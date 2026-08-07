@@ -1,65 +1,118 @@
+"""
+===============================================================================
+
+Project     : SafeAI
+Module      : System Information Engine
+Version     : 0.5.0
+
+Author      : Ankit Raj
+Mentor      : CG
+
+Description :
+Collects hardware and operating system information.
+
+Purpose :
+Provide reusable system information for the
+Risk Engine, AI Engine, API and Desktop UI.
+
+===============================================================================
+"""
+
+# =============================================================================
+# IMPORTS
+# =============================================================================
+
 import platform
 import psutil
 
-print("=" * 45)
-print("           SafeAI v0.1")
-print("=" * 45)
+# =============================================================================
+# FUNCTIONS
+# =============================================================================
 
-# --------------------------
-# System Information
-# --------------------------
+def get_system_information():
+    """
+    Collect system information.
 
-print("Operating System :", platform.system())
-print("Release          :", platform.release())
-print("Version          :", platform.version())
-print("Machine          :", platform.machine())
-print("Processor        :", platform.processor())
+    Returns
+    -------
+    dict
+        A dictionary containing system information.
+    """
 
-print()
+    memory = psutil.virtual_memory()
+    disk = psutil.disk_usage("/")
+    battery = psutil.sensors_battery()
 
-# --------------------------
-# CPU
-# --------------------------
+    system_information = {
+        "operating_system": platform.system(),
+        "release": platform.release(),
+        "version": platform.version(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
 
-cpu = psutil.cpu_percent(interval=1)
-print("CPU Usage        :", cpu, "%")
+        "cpu_usage": psutil.cpu_percent(interval=1),
 
-print()
+        "ram_total": round(memory.total / (1024 ** 3), 2),
+        "ram_available": round(memory.available / (1024 ** 3), 2),
+        "ram_usage": memory.percent,
 
-# --------------------------
-# RAM
-# --------------------------
+        "disk_usage": disk.percent,
 
-memory = psutil.virtual_memory()
+        "battery": battery.percent if battery else "Not Available",
+        "charging": battery.power_plugged if battery else "Not Available"
+    }
 
-print("Total RAM        :", round(memory.total / (1024**3),2), "GB")
-print("Available RAM    :", round(memory.available / (1024**3),2), "GB")
-print("RAM Usage        :", memory.percent,"%")
+    return system_information
 
-print()
 
-# --------------------------
-# Disk
-# --------------------------
+def display_system_information(system_information):
+    """
+    Display system information.
+    """
 
-disk = psutil.disk_usage('/')
+    print("=" * 60)
+    print("          SafeAI System Information Engine")
+    print("=" * 60)
 
-print("Disk Usage       :", disk.percent,"%")
+    print(f"Operating System : {system_information['operating_system']}")
+    print(f"Release          : {system_information['release']}")
+    print(f"Version          : {system_information['version']}")
+    print(f"Machine          : {system_information['machine']}")
+    print(f"Processor        : {system_information['processor']}")
 
-print()
+    print()
 
-# --------------------------
-# Battery
-# --------------------------
+    print(f"CPU Usage        : {system_information['cpu_usage']} %")
 
-battery = psutil.sensors_battery()
+    print()
 
-if battery:
-    print("Battery          :", battery.percent,"%")
-    print("Charging         :", battery.power_plugged)
-else:
-    print("Battery          : Not Available")
-if battery.power_plugged:
-    print("Charging         : Yes")
-else:
-    print("Charging         : No")
+    print(f"Total RAM        : {system_information['ram_total']} GB")
+    print(f"Available RAM    : {system_information['ram_available']} GB")
+    print(f"RAM Usage        : {system_information['ram_usage']} %")
+
+    print()
+
+    print(f"Disk Usage       : {system_information['disk_usage']} %")
+
+    print()
+
+    print(f"Battery          : {system_information['battery']}")
+    print(f"Charging         : {system_information['charging']}")
+
+
+def main():
+    """
+    Main program.
+    """
+
+    system_information = get_system_information()
+
+    display_system_information(system_information)
+
+
+# =============================================================================
+# MAIN
+# =============================================================================
+
+if __name__ == "__main__":
+    main()
