@@ -89,3 +89,10 @@ All notable changes to SafeAI are documented in this file.
 ### Notes
 - Completed the first version of the Process Intelligence Engine.
 - Prepared the module for future integration with the Risk Assessment Engine.
+
+## Version 0.6.0
+
+### Added
+- Refactored System Information Engine
+- Unified architecture between system and process modules
+- Prepared modules for main application integration

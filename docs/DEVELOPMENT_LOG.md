@@ -125,3 +125,12 @@ Date: 08 August 2026
 
 ### Outcome
 The Process Intelligence Engine is now capable of collecting detailed information about running processes and is ready to provide data to the upcoming Risk Assessment Engine.
+
+## Sprint 6 - System Information Engine
+
+### Completed
+- Refactored system scanner into reusable engine
+- Added structured dictionary output
+- Implemented display function
+- Added main entry point
+- Matched architecture with Process Intelligence Engine
