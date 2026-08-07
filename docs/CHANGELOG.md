@@ -67,3 +67,25 @@ All notable changes to SafeAI are documented in this file.
 - Executable path detection
 - Improved process identification
 - Prepared architecture for Risk Assessment Engine
+  
+# Changelog
+
+## Version 0.5.0 - Process Intelligence Engine Complete
+
+### Added
+- Process ID (PID) collection
+- Process name collection
+- Executable path detection
+- CPU usage monitoring
+- Memory usage monitoring
+- Improved exception handling for protected processes
+- Reusable process information architecture
+
+### Improved
+- Cleaner process information display
+- Better code organization
+- Enhanced output formatting
+
+### Notes
+- Completed the first version of the Process Intelligence Engine.
+- Prepared the module for future integration with the Risk Assessment Engine.

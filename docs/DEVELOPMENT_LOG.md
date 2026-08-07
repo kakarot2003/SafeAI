@@ -101,3 +101,27 @@ Implemented executable path detection.
 Improved process identification by displaying the location of each executable.
 
 Prepared the Process Intelligence Engine for the first Risk Engine rules.
+
+## Sprint 5 - Process Intelligence Engine
+
+Date: 08 August 2026
+
+### Objectives
+- Enhance process monitoring capabilities
+- Collect additional system metrics
+- Improve code structure
+
+### Completed
+- Added CPU usage monitoring
+- Added memory usage monitoring
+- Added executable path detection
+- Improved exception handling
+- Refactored code into reusable functions
+
+### Challenges
+- Fixed missing process_list.append()
+- Corrected exception handling typo
+- Improved output formatting
+
+### Outcome
+The Process Intelligence Engine is now capable of collecting detailed information about running processes and is ready to provide data to the upcoming Risk Assessment Engine.
