@@ -96,3 +96,12 @@ All notable changes to SafeAI are documented in this file.
 - Refactored System Information Engine
 - Unified architecture between system and process modules
 - Prepared modules for main application integration
+  
+## Version 0.5.0
+
+### Added
+
+- Implemented initial Risk Assessment Engine
+- Added rule-based executable path analysis
+- Added explainable risk scoring
+- Added security recommendations
