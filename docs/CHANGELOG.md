@@ -105,3 +105,13 @@ All notable changes to SafeAI are documented in this file.
 - Added rule-based executable path analysis
 - Added explainable risk scoring
 - Added security recommendations
+  
+Version 0.6.0
+
+Added
+
+- Main SafeAI application
+- Central execution entry point
+- Logging directory
+- Output directory
+- Configuration directory
