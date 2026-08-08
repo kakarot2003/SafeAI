@@ -2,63 +2,50 @@
 ===============================================================================
 Project     : SafeAI
 Module      : Process Intelligence Engine
-Version     : 0.4.0
+Version     : 0.5.0
 
 Author      : Ankit Raj
 Mentor      : CG
 
 Description :
-Collects information about running processes.
-
-Purpose :
-Provide reusable process information for the
-Risk Engine, AI Engine, API and Desktop UI.
+Collects information about running processes and performs an
+initial risk assessment.
 
 ===============================================================================
 """
 
-# =============================================================================
-# IMPORTS
-# =============================================================================
-
 import psutil
 
+from risk_engine import calculate_risk
 
-# =============================================================================
-# FUNCTIONS
-# =============================================================================
 
 def get_process_information():
     """
-    Collect process information.
+    Collect information about running processes.
 
     Returns
     -------
     list
-        A list of dictionaries containing process information.
+        List containing process information.
     """
 
     process_list = []
 
     for process in psutil.process_iter(["pid", "name", "exe"]):
-        try:
-            try:
-                cpu_usage = process.cpu_percent(interval=None)
-            except Exception:
-                cpu_usage = 0.0
 
-            try:
-                memory_usage = round(process.memory_info().rss / (1024 * 1024), 2)
-            except Exception:
-                memory_usage = 0.0
+        try:
 
             process_information = {
                 "pid": process.info["pid"],
                 "name": process.info["name"] or "Unknown Process",
-                "path": process.info["exe"] or "Unknown",
-                "cpu": cpu_usage,
-                "memory": memory_usage
+                "path": process.info["exe"] or "Unknown"
             }
+
+            risk_result = calculate_risk(process_information)
+
+            process_information["risk"] = risk_result["risk"]
+            process_information["score"] = risk_result["score"]
+            process_information["recommendation"] = risk_result["recommendation"]
 
             process_list.append(process_information)
 
@@ -77,43 +64,38 @@ def display_process_information(processes):
     Display process information.
     """
 
-    print("=" * 60)
-    print("          SafeAI Process Intelligence Engine")
-    print("=" * 60)
+    print("=" * 90)
+    print("                 SafeAI Process Intelligence Engine")
+    print("=" * 90)
 
     print(
         f"{'PID':<8}"
         f"{'Process Name':<30}"
-        f"{'CPU%':<10}"
-        f"{'RAM(MB)':<10}"
-        f"{'Executable Path'}"
+        f"{'Risk':<10}"
+        f"{'Score':<8}"
     )
 
-    print("-" * 60)
+    print("-" * 90)
 
     for process in processes:
+
         print(
-        f"{process['pid']:<8}"
-        f"{process['name']:<30}"
-        f"{process['cpu']:<10}"
-        f"{process['memory']:<10}"
-        f"{process['path']}"
-    )
+            f"{process['pid']:<8}"
+            f"{process['name']:<30}"
+            f"{process['risk']:<10}"
+            f"{process['score']:<8}"
+        )
+
+    print("-" * 90)
+    print(f"Total Processes Scanned : {len(processes)}")
 
 
 def main():
-    """
-    Main program.
-    """
 
     processes = get_process_information()
 
     display_process_information(processes)
 
-
-# =============================================================================
-# MAIN
-# =============================================================================
 
 if __name__ == "__main__":
     main()
