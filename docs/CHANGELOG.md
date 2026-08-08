@@ -115,3 +115,11 @@ Added
 - Logging directory
 - Output directory
 - Configuration directory
+
+## Version 0.5.1
+
+### Changed
+
+- Integrated Process Intelligence Engine with Risk Assessment Engine
+- Added risk level and score to scanned processes
+- Improved architecture by connecting modules
