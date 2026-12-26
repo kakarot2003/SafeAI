@@ -144,6 +144,21 @@ exit $process.ExitCode
     return code
 
 
+# Windows Server has no Security Center, so an error means "none found".
+READ_SECURITY_PRODUCTS = """
+try {
+    Get-CimInstance -Namespace root/SecurityCenter2 -ClassName $data |
+        ForEach-Object { [string]$_.displayName }
+} catch { }
+"""
+
+
+def get_security_products(kind):
+    """Return installed "FirewallProduct" or "AntiVirusProduct" names."""
+
+    return query(READ_SECURITY_PRODUCTS, kind)
+
+
 def open_settings(page):
     """Open a page of the Windows Settings app, such as 'windowsdefender'."""
 
@@ -178,6 +193,21 @@ def read_registry_values(scope, key):
         return {}
 
     return values
+
+
+def read_registry_subkeys(scope, key):
+    """Return the values of every key inside a registry key, as a list."""
+
+    access = winreg.KEY_READ | winreg.KEY_WOW64_64KEY
+
+    try:
+        with winreg.OpenKey(get_hive(scope), key, 0, access) as handle:
+            count = winreg.QueryInfoKey(handle)[0]
+            names = [winreg.EnumKey(handle, index) for index in range(count)]
+    except FileNotFoundError:
+        return []
+
+    return [read_registry_values(scope, f"{key}\\{name}") for name in names]
 
 
 def write_registry_bytes(scope, key, name, value):

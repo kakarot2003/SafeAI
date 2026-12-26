@@ -14,15 +14,19 @@ offers to fix it. Nothing is changed until the user agrees.
 import argparse
 import sys
 
+import antivirus_check
 import change_log
 import firewall_check
 import program_check
+import remote_access_check
 import startup_check
+import update_check
 import windows_tools
 from messages import get_text
 
 
 MAX_PROGRAMS_SHOWN = 10
+MAX_UPDATES_SHOWN = 5
 
 
 def clean(text):
@@ -87,6 +91,68 @@ def show_firewall(result, can_fix):
     if can_fix and result["status"] == "problem":
         if ask_yes("\n" + get_text("firewall.ask")):
             attempt(firewall_check.turn_on_firewall, result["items"])
+
+
+def offer_settings(question, page):
+    """Offer to open the Windows page where the user can fix something."""
+
+    if ask_yes("\n" + get_text(question)):
+        windows_tools.open_settings(page)
+
+
+def show_antivirus(result, can_fix):
+    """Show the virus protection result and offer to open its settings."""
+
+    show_heading(result)
+
+    for item in result["items"]:
+        is_known = result["status"] == "problem"
+        print("  - " + (get_text(f"antivirus.{item}") if is_known
+                        else clean(item)))
+
+    if can_fix and result["status"] == "problem":
+        offer_settings("antivirus.ask", "windowsdefender")
+
+
+def show_updates(result, can_fix):
+    """Show missing updates and offer to open Windows Update."""
+
+    show_heading(result)
+
+    if result["restart"]:
+        print("  - " + get_text("updates.restart"))
+
+    for item in result["items"][:MAX_UPDATES_SHOWN]:
+        print("  - " + clean(item))
+
+    hidden = len(result["items"]) - MAX_UPDATES_SHOWN
+
+    if hidden > 0:
+        print("  - " + get_text("updates.more", count=hidden))
+
+    if can_fix and result["status"] == "problem":
+        offer_settings("updates.ask", "windowsupdate")
+
+
+def show_remote_access(result, can_fix):
+    """Show remote access and offer to turn it off."""
+
+    show_heading(result)
+
+    if result["remote_desktop"]:
+        print("  - " + get_text("remote.desktop"))
+
+    for item in result["items"]:
+        print("  - " + get_text("remote.app", name=item))
+
+    if not can_fix:
+        return
+
+    if result["remote_desktop"] and ask_yes("\n" + get_text("remote.ask")):
+        attempt(remote_access_check.turn_off_remote_desktop)
+
+    if result["items"]:
+        offer_settings("remote.ask_apps", "appsfeatures")
 
 
 def show_startup(result, can_fix):
@@ -176,6 +242,7 @@ def undo_changes():
     actions = {
         "firewall": firewall_check.undo_firewall,
         "startup": startup_check.undo_startup,
+        "remote": remote_access_check.undo_remote_desktop,
     }
 
     while True:
@@ -225,11 +292,16 @@ def main():
 
     print(get_text("app.welcome"))
 
+    show_antivirus(antivirus_check.check_antivirus(), can_fix)
     show_firewall(firewall_check.check_firewall(), can_fix)
+    show_remote_access(remote_access_check.check_remote_access(), can_fix)
     show_startup(startup_check.check_startup(), can_fix)
 
     print("\n" + get_text("programs.wait"))
     show_programs(program_check.check_programs(), can_fix)
+
+    print("\n" + get_text("updates.wait"))
+    show_updates(update_check.check_updates(), can_fix)
 
     print("\n" + get_text("app.finished"))
 

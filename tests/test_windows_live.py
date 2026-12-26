@@ -16,10 +16,13 @@ from unittest import mock
 
 import tests.helpers  # noqa: F401  (makes the backend importable)
 
+import antivirus_check
 import change_log
 import firewall_check
 import program_check
+import remote_access_check
 import startup_check
+import update_check
 import windows_tools
 
 ON_WINDOWS = sys.platform == "win32"
@@ -35,7 +38,10 @@ class ReadOnlyTest(unittest.TestCase):
         self.assertEqual(windows_tools.query("$data", names), names)
 
     def test_checks_get_an_answer(self):
-        for check in (firewall_check.check_firewall,
+        for check in (antivirus_check.check_antivirus,
+                      firewall_check.check_firewall,
+                      remote_access_check.check_remote_access,
+                      update_check.check_updates,
                       startup_check.check_startup,
                       program_check.check_programs):
             with self.subTest(check=check.__name__):
@@ -88,6 +94,20 @@ class ChangeSettingsTest(unittest.TestCase):
 
         firewall_check.undo_firewall(change_log.load_changes()[0])
         self.assertIn("Public", firewall_check.get_disabled_profiles())
+
+    def test_remote_desktop_off_and_undo(self):
+        before = remote_access_check.is_remote_desktop_on()
+        self.addCleanup(remote_access_check.set_remote_desktop, before)
+
+        remote_access_check.set_remote_desktop(True)
+        self.assertTrue(
+            remote_access_check.check_remote_access()["remote_desktop"])
+
+        remote_access_check.turn_off_remote_desktop()
+        self.assertFalse(remote_access_check.is_remote_desktop_on())
+
+        remote_access_check.undo_remote_desktop(change_log.load_changes()[0])
+        self.assertTrue(remote_access_check.is_remote_desktop_on())
 
     def test_startup_off_and_undo(self):
         for source in ("user_run", "machine_run"):

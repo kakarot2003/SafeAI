@@ -13,6 +13,10 @@ class MessagesTest(SafeAITest):
         statuses = {
             "firewall": ["ok", "problem", "review", "unknown"],
             "startup": ["ok", "review", "unknown"],
+            "antivirus": ["ok", "problem", "review", "unknown",
+                          "off", "outdated"],
+            "updates": ["ok", "problem", "unknown"],
+            "remote": ["ok", "review", "unknown"],
             "programs": ["ok", "problem", "review", "unknown"],
         }
 
