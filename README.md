@@ -69,6 +69,20 @@ Current Features
 - CPU Usage
 - RAM Usage
 - Exception Handling
+- Connection Count
+- Risk Rating with Reasons
+
+---
+
+## 🩺 Everyday Security Checks (Windows)
+
+| Check | What SafeAI can do |
+|-------|--------------------|
+| Firewall | Turn it on, and undo that |
+| Startup programs | Stop a program from opening at startup, and undo that |
+| Suspicious programs | Rate programs by location, signature and name, and offer a Microsoft Defender scan |
+
+Each check explains what it found in plain English. Nothing changes until the user says yes, and SafeAI never deletes a program.
 
 ---
 
@@ -96,30 +110,21 @@ SafeAI
 │
 ├── backend
 │   ├── app.py
-│   ├── system_info.py
+│   ├── firewall_check.py
+│   ├── startup_check.py
+│   ├── program_check.py
+│   ├── risk_engine.py
 │   ├── process_scanner.py
+│   ├── system_info.py
 │   ├── network_scanner.py
-│   ├── scanner.py
-│   ├── security.py
-│   ├── utils.py
+│   ├── windows_tools.py
+│   ├── change_log.py
+│   ├── messages.py
+│   ├── text
+│   │   └── en.json
 │   └── requirements.txt
 │
 ├── docs
-│   ├── PROJECT_OVERVIEW.md
-│   ├── ROADMAP.md
-│   ├── CHANGELOG.md
-│   ├── DEVELOPMENT_LOG.md
-│   ├── MODULES.md
-│   ├── ARCHITECTURE.md
-│   ├── DECISION_LOG.md
-│   ├── KNOWN_ISSUES.md
-│   ├── FEATURE_REQUESTS.md
-│   └── SPRINTS
-│
-├── frontend
-├── database
-├── research
-├── scripts
 ├── tests
 │
 ├── README.md
@@ -188,8 +193,8 @@ Upcoming
 
 Planned
 
+- Risk Engine (first version done)
 - Security Score
-- Risk Engine
 - Threat Detection
 - File Integrity Monitoring
 
@@ -260,7 +265,9 @@ Included documentation:
 | System Scanner | ✅ |
 | Process Scanner | ✅ |
 | Network Scanner | 🚧 |
-| Startup Scanner | ⏳ |
+| Startup Check | ✅ |
+| Firewall Check | ✅ |
+| Risk Engine | 🚧 |
 | Threat Engine | ⏳ |
 | AI Engine | ⏳ |
 | Desktop UI | ⏳ |
@@ -285,6 +292,20 @@ Install dependencies
 
 ```bash
 pip install -r backend/requirements.txt
+```
+
+Check this computer (Windows)
+
+```bash
+python backend/app.py
+```
+
+Add `--scan-only` to see the results without fixes, or `--undo` to undo a change.
+
+Run the tests
+
+```bash
+python -m unittest
 ```
 
 Run the System Scanner
