@@ -116,3 +116,25 @@ Future Rules
 - Parent Process Analysis
 - CPU Usage Analysis
 - RAM Usage Analysis
+
+# Version 0.7.0
+
+A score starts from the program's location and changes with its signature.
+
+| Location | Score |
+|----------|-------|
+| Windows folder | 5 |
+| Program Files | 10 |
+| Any other folder | 50 |
+| Location not shared by Windows | 55 |
+| Downloads folder | 60 |
+| Temp folder, including Windows\Temp | 85 |
+
+| Signature or name | Change |
+|-------------------|--------|
+| Valid signature | -30 |
+| Not signed, or could not be verified | +10 |
+| Changed after it was signed | At least 90 |
+| Copies a Windows program's name outside the Windows folder | At least 95 |
+
+LOW is below 40, MEDIUM is 40 to 74, and HIGH is 75 or more.

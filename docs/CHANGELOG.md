@@ -123,3 +123,25 @@ Added
 - Integrated Process Intelligence Engine with Risk Assessment Engine
 - Added risk level and score to scanned processes
 - Improved architecture by connecting modules
+
+## Version 0.7.0
+
+### Added
+
+- Firewall check with a one-click fix and undo
+- Startup program check with a one-click fix and undo
+- Suspicious program check using location, digital signature and name, with a Microsoft Defender scan
+- English explanations in `backend/text/en.json`, ready for other languages
+- Per-process CPU usage, RAM usage and connection count
+- Tests that run on Windows for every pull request
+
+### Changed
+
+- The risk engine returns rule ids, and the wording comes from the text file
+
+### Fixed
+
+- Folders named like "Program Files" or "System32" are no longer trusted unless they are the real ones
+- "temp" must be a whole folder name, so "templates" is no longer rated HIGH
+- The reasons for a risk rating are no longer lost
+- `requirements.txt` now lists psutil
