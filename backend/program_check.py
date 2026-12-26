@@ -134,10 +134,11 @@ def scan_with_defender(path):
         scan did not finish) or "unavailable".
     """
 
-    scanner = os.path.join(
-        os.environ.get("ProgramFiles", r"C:\Program Files"),
-        "Windows Defender", "MpCmdRun.exe",
-    )
+    # A 32-bit Python sees the 32-bit folder in ProgramFiles, so
+    # ProgramW6432, which is always the real one, comes first.
+    folder = os.environ.get("ProgramW6432") or os.environ.get(
+        "ProgramFiles", r"C:\Program Files")
+    scanner = os.path.join(folder, "Windows Defender", "MpCmdRun.exe")
 
     if not os.path.isfile(scanner):
         return "unavailable"

@@ -154,3 +154,18 @@ Added
 - Windows update check that finds missing updates and waiting restarts
 - Remote access check that can turn Remote Desktop off, and undo that
 - Search for common remote-control apps, installed or running
+
+## Version 0.9.0
+
+All 10 everyday Windows checks are in place.
+
+### Added
+
+- Disk space check that shows the largest personal folders
+- Installed app check for recent apps and apps without a named maker
+- Encryption check with steps for keeping the recovery key safe
+- Guide to stopping fake virus pop-ups in Chrome, Edge and Firefox
+
+### Fixed
+
+- Microsoft Defender is now found when SafeAI runs on a 32-bit Python
