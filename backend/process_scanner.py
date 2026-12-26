@@ -10,6 +10,7 @@ Collects facts about running programs and rates each one.
 """
 
 
+import ntpath
 import time
 
 import psutil
@@ -45,6 +46,18 @@ def get_connection_counts():
     return counts
 
 
+def get_path(executable):
+    """Return a program's path, or "Unknown" if there is no real file."""
+
+    # Parts of Windows such as "Registry" report a name instead of a path.
+    if not executable or not (
+        ntpath.isabs(executable) or executable.startswith("/")
+    ):
+        return "Unknown"
+
+    return executable
+
+
 def get_process_information():
     """
     Collect information about running processes.
@@ -76,7 +89,7 @@ def get_process_information():
             process_information = {
                 "pid": process.info["pid"],
                 "name": process.info["name"] or "Unknown Process",
-                "path": process.info["exe"] or "Unknown",
+                "path": get_path(process.info["exe"]),
                 "cpu_usage": round(process.cpu_percent() / processors, 1),
                 "ram_usage": round(process.memory_percent(), 1),
                 "connections": connections.get(process.info["pid"], 0),

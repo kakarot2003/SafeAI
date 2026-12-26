@@ -2,6 +2,7 @@ from unittest import mock
 
 from tests.helpers import SafeAITest
 
+import process_scanner
 import program_check
 
 
@@ -43,3 +44,10 @@ class ProgramTest(SafeAITest):
         path = r"C:\Program Files\App\app.exe"
         result = self.check([process(1, path)], {path: "Valid"})
         self.assertEqual(result["status"], "ok")
+
+    def test_windows_parts_without_a_file_have_no_path(self):
+        path = r"C:\Windows\explorer.exe"
+        self.assertEqual(process_scanner.get_path(path), path)
+
+        for executable in ("Registry", "MemCompression", "", None):
+            self.assertEqual(process_scanner.get_path(executable), "Unknown")
