@@ -49,3 +49,18 @@ Completed ✅
 - Browser Scanner
 - Firewall Scanner
 - Threat Engine
+
+## Network Scanner
+
+Purpose
+
+Collect network information.
+
+Current Features
+
+- Hostname
+- Local IP
+
+Status
+
+In Progress 🚧
