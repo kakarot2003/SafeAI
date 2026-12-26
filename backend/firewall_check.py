@@ -25,14 +25,6 @@ $profiles | ForEach-Object {
 }
 """
 
-# Windows Server has no Security Center, so an error means "none found".
-READ_OTHER_FIREWALLS = """
-try {
-    Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallProduct |
-        ForEach-Object { [string]$_.displayName }
-} catch { }
-"""
-
 SET_PROFILES = """
 Set-NetFirewallProfile -Name $data.profiles -Enabled $data.enabled
 """
@@ -72,7 +64,7 @@ def check_firewall():
         if not disabled:
             return {"check": "firewall", "status": "ok", "items": []}
 
-        others = windows_tools.query(READ_OTHER_FIREWALLS)
+        others = windows_tools.get_security_products("FirewallProduct")
     except windows_tools.WindowsToolError:
         return {"check": "firewall", "status": "unknown", "items": []}
 

@@ -145,3 +145,12 @@ Added
 - "temp" must be a whole folder name, so "templates" is no longer rated HIGH
 - The reasons for a risk rating are no longer lost
 - `requirements.txt` now lists psutil
+
+## Version 0.8.0
+
+### Added
+
+- Virus protection check that opens Windows Security when something is wrong
+- Windows update check that finds missing updates and waiting restarts
+- Remote access check that can turn Remote Desktop off, and undo that
+- Search for common remote-control apps, installed or running

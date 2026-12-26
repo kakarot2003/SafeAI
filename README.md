@@ -78,7 +78,10 @@ Current Features
 
 | Check | What SafeAI can do |
 |-------|--------------------|
+| Virus protection | Open Windows Security when protection is off or out of date |
 | Firewall | Turn it on, and undo that |
+| Remote access | Turn Remote Desktop off, and undo that. Find common remote-control apps |
+| Windows updates | Find missing updates and open Windows Update |
 | Startup programs | Stop a program from opening at startup, and undo that |
 | Suspicious programs | Rate programs by location, signature and name, and offer a Microsoft Defender scan |
 
@@ -110,7 +113,10 @@ SafeAI
 │
 ├── backend
 │   ├── app.py
+│   ├── antivirus_check.py
 │   ├── firewall_check.py
+│   ├── remote_access_check.py
+│   ├── update_check.py
 │   ├── startup_check.py
 │   ├── program_check.py
 │   ├── risk_engine.py
@@ -267,6 +273,9 @@ Included documentation:
 | Network Scanner | 🚧 |
 | Startup Check | ✅ |
 | Firewall Check | ✅ |
+| Virus Protection Check | ✅ |
+| Windows Update Check | ✅ |
+| Remote Access Check | ✅ |
 | Risk Engine | 🚧 |
 | Threat Engine | ⏳ |
 | AI Engine | ⏳ |
