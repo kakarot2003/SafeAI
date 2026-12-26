@@ -15,7 +15,10 @@ import argparse
 import sys
 
 import antivirus_check
+import app_check
 import change_log
+import disk_check
+import encryption_check
 import firewall_check
 import program_check
 import remote_access_check
@@ -27,6 +30,9 @@ from messages import get_text
 
 MAX_PROGRAMS_SHOWN = 10
 MAX_UPDATES_SHOWN = 5
+MAX_FOLDERS_SHOWN = 3
+MAX_APPS_SHOWN = 15
+BROWSERS = ("chrome", "edge", "firefox")
 
 
 def clean(text):
@@ -153,6 +159,84 @@ def show_remote_access(result, can_fix):
 
     if result["items"]:
         offer_settings("remote.ask_apps", "appsfeatures")
+
+
+def format_size(size):
+    """Convert bytes into gigabytes for display."""
+
+    return f"{size / disk_check.GIGABYTE:.1f} GB"
+
+
+def show_disk(result, can_fix):
+    """Show free space and offer to open the storage settings."""
+
+    show_heading(result)
+
+    if result["total"]:
+        print("  - " + get_text(
+            "disk.free", free=format_size(result["free"]),
+            total=format_size(result["total"])))
+
+    for item in result["items"][:MAX_FOLDERS_SHOWN]:
+        key = "disk.folder" if item["finished"] else "disk.folder_partial"
+        print("  - " + get_text(
+            key, name=item["name"], size=format_size(item["size"])))
+
+    if can_fix and result["status"] == "problem":
+        offer_settings("disk.ask", "storagesense")
+
+
+def show_apps(result, can_fix):
+    """Show apps worth a look and offer to open the list of apps."""
+
+    show_heading(result)
+
+    for item in result["items"][:MAX_APPS_SHOWN]:
+        publisher = clean(item["publisher"]) or get_text("apps.no_publisher")
+        installed = item["installed"] or get_text("apps.no_date")
+        print(f"  - {clean(item['name'])} ({publisher}, {installed})")
+
+    hidden = len(result["items"]) - MAX_APPS_SHOWN
+
+    if hidden > 0:
+        print("  - " + get_text("apps.more", count=hidden))
+
+    if can_fix and result["items"]:
+        offer_settings("apps.ask", "appsfeatures")
+
+
+def show_encryption(result, can_fix):
+    """Show drive encryption and explain how to turn it on safely."""
+
+    show_heading(result)
+
+    if result["status"] == "ok":
+        print(get_text("encryption.key"))
+
+    if can_fix and result["status"] in ("problem", "review"):
+        print("\n" + get_text("encryption.steps"))
+        offer_settings("encryption.ask", "deviceencryption")
+
+
+def show_popups():
+    """Ask about fake virus pop-ups and explain how to stop them."""
+
+    print("\n" + "=" * 70)
+    print(get_text("popups.title"))
+    print("=" * 70)
+
+    if not ask_yes(get_text("popups.ask")):
+        return
+
+    print("\n" + get_text("popups.advice"))
+    print("\n" + get_text("lesson", text=get_text("popups.lesson")) + "\n")
+
+    for number, browser in enumerate(BROWSERS, 1):
+        print(f"  {number}. " + get_text(f"popups.{browser}"))
+
+    number = ask_number("\n" + get_text("popups.browser"), len(BROWSERS))
+    browser = BROWSERS[number - 1] if number else "other"
+    print("\n" + get_text(f"popups.{browser}_steps"))
 
 
 def show_startup(result, can_fix):
@@ -299,6 +383,13 @@ def main():
 
     print("\n" + get_text("programs.wait"))
     show_programs(program_check.check_programs(), can_fix)
+
+    show_apps(app_check.check_apps(), can_fix)
+    show_disk(disk_check.check_disk(), can_fix)
+    show_encryption(encryption_check.check_encryption(), can_fix)
+
+    if can_fix:
+        show_popups()
 
     print("\n" + get_text("updates.wait"))
     show_updates(update_check.check_updates(), can_fix)

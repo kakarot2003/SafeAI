@@ -15,6 +15,7 @@ legitimate, but fake tech support callers often ask people to install them.
 import psutil
 
 import change_log
+import installed_apps
 import windows_tools
 
 
@@ -28,13 +29,6 @@ SET_REMOTE_DESKTOP = """
 $path = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server'
 Set-ItemProperty -Path $path -Name fDenyTSConnections -Value ([int]$data) -Type DWord
 """
-
-UNINSTALL = r"Microsoft\Windows\CurrentVersion\Uninstall"
-INSTALLED_APPS = [
-    ("machine", "SOFTWARE\\" + UNINSTALL),
-    ("machine", "SOFTWARE\\WOW6432Node\\" + UNINSTALL),
-    ("user", "SOFTWARE\\" + UNINSTALL),
-]
 
 # name shown to the user: text found in the app's name or file name
 REMOTE_APPS = {
@@ -70,11 +64,7 @@ def is_remote_desktop_on():
 def get_app_names():
     """Return the names of installed apps and running programs."""
 
-    names = []
-
-    for scope, key in INSTALLED_APPS:
-        for values in windows_tools.read_registry_subkeys(scope, key):
-            names.append(str(values.get("DisplayName") or ""))
+    names = [app["name"] for app in installed_apps.get_installed_apps()]
 
     # Some remote-control apps run without being installed.
     for process in psutil.process_iter(["name"]):

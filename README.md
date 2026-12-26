@@ -82,6 +82,10 @@ Current Features
 | Firewall | Turn it on, and undo that |
 | Remote access | Turn Remote Desktop off, and undo that. Find common remote-control apps |
 | Windows updates | Find missing updates and open Windows Update |
+| Disk space | Show what uses the most space and open storage settings |
+| Installed apps | List recent apps and apps without a named maker |
+| Encryption | Explain how to turn on encryption and keep the recovery key |
+| Fake virus pop-ups | Explain how to block them in Chrome, Edge and Firefox |
 | Startup programs | Stop a program from opening at startup, and undo that |
 | Suspicious programs | Rate programs by location, signature and name, and offer a Microsoft Defender scan |
 
@@ -114,6 +118,9 @@ SafeAI
 ├── backend
 │   ├── app.py
 │   ├── antivirus_check.py
+│   ├── app_check.py
+│   ├── disk_check.py
+│   ├── encryption_check.py
 │   ├── firewall_check.py
 │   ├── remote_access_check.py
 │   ├── update_check.py
@@ -125,6 +132,7 @@ SafeAI
 │   ├── network_scanner.py
 │   ├── windows_tools.py
 │   ├── change_log.py
+│   ├── installed_apps.py
 │   ├── messages.py
 │   ├── text
 │   │   └── en.json
@@ -276,6 +284,10 @@ Included documentation:
 | Virus Protection Check | ✅ |
 | Windows Update Check | ✅ |
 | Remote Access Check | ✅ |
+| Installed App Check | ✅ |
+| Disk Space Check | ✅ |
+| Encryption Check | ✅ |
+| Fake Pop-up Guide | ✅ |
 | Risk Engine | 🚧 |
 | Threat Engine | ⏳ |
 | AI Engine | ⏳ |

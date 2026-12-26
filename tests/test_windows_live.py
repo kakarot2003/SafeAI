@@ -17,7 +17,10 @@ from unittest import mock
 import tests.helpers  # noqa: F401  (makes the backend importable)
 
 import antivirus_check
+import app_check
 import change_log
+import disk_check
+import encryption_check
 import firewall_check
 import program_check
 import remote_access_check
@@ -41,6 +44,8 @@ class ReadOnlyTest(unittest.TestCase):
         for check in (antivirus_check.check_antivirus,
                       firewall_check.check_firewall,
                       remote_access_check.check_remote_access,
+                      app_check.check_apps,
+                      disk_check.check_disk,
                       update_check.check_updates,
                       startup_check.check_startup,
                       program_check.check_programs):
@@ -51,6 +56,19 @@ class ReadOnlyTest(unittest.TestCase):
                       f"{len(result['items'])} items, "
                       f"{time.time() - started:.1f} s")
                 self.assertNotEqual(result["status"], "unknown")
+
+    def test_encryption(self):
+        # Windows Server may not have BitLocker, so "unknown" is allowed.
+        answer = windows_tools.query(encryption_check.READ_PROTECTION)
+        print(f"\nencryption: {answer}")
+        self.assertIn(
+            encryption_check.check_encryption()["status"],
+            ("ok", "problem", "review", "unknown"))
+
+    def test_largest_folders(self):
+        folders = disk_check.get_largest_folders()
+        print(f"\nlargest folder: {folders[0]}")
+        self.assertGreater(folders[0]["size"], 0)
 
     def test_signatures(self):
         signed = os.path.join(SYSTEM32, "notepad.exe")

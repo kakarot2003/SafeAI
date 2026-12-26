@@ -17,6 +17,11 @@ class MessagesTest(SafeAITest):
                           "off", "outdated"],
             "updates": ["ok", "problem", "unknown"],
             "remote": ["ok", "review", "unknown"],
+            "disk": ["ok", "problem", "unknown"],
+            "apps": ["ok", "review", "unknown"],
+            "encryption": ["ok", "problem", "review", "unknown"],
+            "popups": [*app.BROWSERS, "other_steps"] + [
+                f"{browser}_steps" for browser in app.BROWSERS],
             "programs": ["ok", "problem", "review", "unknown"],
         }
 
